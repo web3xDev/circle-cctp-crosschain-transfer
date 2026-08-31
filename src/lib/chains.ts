@@ -34,7 +34,6 @@ import {
   polygonAmoy,
   seiTestnet,
   sepolia,
-  sonicTestnet,
   unichainSepolia,
   worldchainSepolia,
   xdcTestnet,
@@ -86,6 +85,21 @@ const arcTestnetProxied = defineChain({
       http: ["/api/rpc/arc"],
     },
   },
+});
+
+// viem's `sonicTestnet` is the pre-migration network (id 64165); Sonic Testnet is 14601.
+const sonicTestnet = defineChain({
+  id: 14601,
+  name: "Sonic Testnet",
+  nativeCurrency: { decimals: 18, name: "Sonic", symbol: "S" },
+  rpcUrls: { default: { http: ["https://rpc.testnet.soniclabs.com"] } },
+  blockExplorers: {
+    default: {
+      name: "Sonic Testnet Explorer",
+      url: "https://explorer.testnet.soniclabs.com",
+    },
+  },
+  testnet: true,
 });
 
 const edgeTestnet = defineChain({
